@@ -1275,6 +1275,156 @@ input[type="range"] {
   border: 2px solid var(--signal-amber-border);
 }
 
+/* Tài khoản, Bảng xếp hạng & Lịch sử Game */
+.auth-header-row,
+.board-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.board-header {
+  margin-bottom: 12px;
+}
+
+.auth-actions,
+.board-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.local-name-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.inline-text-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.email-auth-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.email-mode-tabs .btn[aria-pressed="true"] {
+  border-color: var(--signal-amber-border);
+  background-color: var(--signal-amber-soft);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-error-msg {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+}
+
+.lb-row.is-top3 {
+  border-color: var(--signal-amber-border);
+}
+
+.lb-row.is-me {
+  background-color: var(--signal-amber-soft);
+}
+
+.lb-rank {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 800;
+  min-width: 34px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.lb-row.is-top3 .lb-rank {
+  color: var(--signal-amber-deep);
+}
+
+.lb-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lb-name {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.lb-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.lb-score {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================================
    Footer & Tôn trọng prefers-reduced-motion
    ========================================================================== */

@@ -180,6 +180,77 @@ export function clearPracticeHistory() {
   return [];
 }
 
+/**
+ * Lưu lịch sử & bảng xếp hạng game cục bộ trên máy (dùng khi chưa cấu hình Firebase hoặc chơi offline).
+ */
+const MAX_LOCAL_GAME_HISTORY = 40;
+
+export function loadLocalPlayerName() {
+  const saved = readStorage('local_player_name', '');
+  return typeof saved === 'string' ? saved.slice(0, 40) : '';
+}
+
+export function saveLocalPlayerName(name) {
+  const clean = String(name || '').trim().slice(0, 40);
+  writeStorage('local_player_name', clean);
+  return clean;
+}
+
+export function loadLocalGameHistory() {
+  const saved = readStorage('local_game_history', []);
+  if (!Array.isArray(saved)) return [];
+  return saved.filter((item) => item && typeof item.score === 'number');
+}
+
+export function addLocalGameHistory({ displayName, mode, score, maxCombo, correctCount, wrongCount }) {
+  const list = loadLocalGameHistory();
+  const entry = {
+    id: `g_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    uid: 'local',
+    displayName: String(displayName || 'Bạn').trim().slice(0, 40) || 'Bạn',
+    mode: mode === 'audio' ? 'audio' : 'visual',
+    score: Math.max(0, Math.round(Number(score) || 0)),
+    maxCombo: Math.max(0, Math.round(Number(maxCombo) || 0)),
+    correctCount: Math.max(0, Math.round(Number(correctCount) || 0)),
+    wrongCount: Math.max(0, Math.round(Number(wrongCount) || 0)),
+    playedAt: Date.now(),
+  };
+  list.unshift(entry);
+  const trimmed = list.slice(0, MAX_LOCAL_GAME_HISTORY);
+  writeStorage('local_game_history', trimmed);
+  return trimmed;
+}
+
+export function deleteLocalGameHistoryEntry(id) {
+  const next = loadLocalGameHistory().filter((item) => item.id !== id);
+  writeStorage('local_game_history', next);
+  return next;
+}
+
+export function clearLocalGameHistory() {
+  writeStorage('local_game_history', []);
+  return [];
+}
+
+/**
+ * Tạo bảng xếp hạng cục bộ theo chế độ: mỗi tên người chơi giữ điểm cao nhất.
+ */
+export function getLocalLeaderboard(mode) {
+  const safeMode = mode === 'audio' ? 'audio' : 'visual';
+  const bestByPlayer = new Map();
+  for (const item of loadLocalGameHistory()) {
+    if (item.mode !== safeMode) continue;
+    const key = item.displayName.toLowerCase();
+    const prev = bestByPlayer.get(key);
+    if (!prev || item.score > prev.score) {
+      bestByPlayer.set(key, item);
+    }
+  }
+  return Array.from(bestByPlayer.values())
+    .sort((a, b) => b.score - a.score || b.maxCombo - a.maxCombo)
+    .slice(0, 20);
+}
+
 function clampNumber(value, min, max, fallback) {
   const num = Number(value);
   if (!Number.isFinite(num)) return fallback;
