@@ -251,6 +251,39 @@ export function getLocalLeaderboard(mode) {
     .slice(0, 20);
 }
 
+/**
+ * Lưu tiến độ chiến dịch Trại huấn luyện (các chương đã hoàn thành & thành tích tốt nhất).
+ */
+export function loadCampProgress() {
+  const saved = readStorage('camp_progress', { completed: {} });
+  const completed =
+    saved && typeof saved.completed === 'object' && saved.completed !== null
+      ? saved.completed
+      : {};
+  return { completed };
+}
+
+export function markCampChapterComplete(chapterId, { elapsedSec, usedHint }) {
+  const progress = loadCampProgress();
+  const prev = progress.completed[chapterId];
+  const safeSec = Math.max(1, Math.round(Number(elapsedSec) || 1));
+
+  progress.completed[chapterId] = {
+    bestSec: prev && prev.bestSec ? Math.min(prev.bestSec, safeSec) : safeSec,
+    noHint: Boolean((prev && prev.noHint) || !usedHint),
+    completedAt: Date.now(),
+  };
+
+  writeStorage('camp_progress', progress);
+  return progress;
+}
+
+export function resetCampProgress() {
+  const empty = { completed: {} };
+  writeStorage('camp_progress', empty);
+  return empty;
+}
+
 function clampNumber(value, min, max, fallback) {
   const num = Number(value);
   if (!Number.isFinite(num)) return fallback;

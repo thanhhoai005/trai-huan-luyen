@@ -162,6 +162,44 @@ export function getUnitMs(wpm) {
 }
 
 /**
+ * Tính thời lượng giãn cách theo chuẩn Farnsworth (ITU-R M.1677-1 / ARRL):
+ * - u = 1.2 / c (giây) với c là tốc độ ký tự (charWpm)
+ * - ta = (60*c - 37.2*s) / (s*c) với s là tốc độ hiệu dụng (effWpm <= c)
+ * - nghỉ giữa chữ = 3*ta / 19; nghỉ giữa từ = 7*ta / 19
+ * Khi s >= c sẽ trả về đúng tỉ lệ chuẩn 3*u và 7*u.
+ */
+export function getFarnsworthTimings(charWpm, effWpm = charWpm) {
+  const c = Math.min(35, Math.max(5, Number(charWpm) || 18));
+  const s = Math.min(c, Math.max(4, Number(effWpm) || c));
+  const dotSec = 1.2 / c;
+  const dashSec = 3 * dotSec;
+  const intraGapSec = dotSec;
+
+  if (s >= c) {
+    return {
+      charWpm: c,
+      effWpm: c,
+      dotSec,
+      dashSec,
+      intraGapSec,
+      letterGapSec: 3 * dotSec,
+      wordGapSec: 7 * dotSec,
+    };
+  }
+
+  const ta = (60 * c - 37.2 * s) / (s * c);
+  return {
+    charWpm: c,
+    effWpm: s,
+    dotSec,
+    dashSec,
+    intraGapSec,
+    letterGapSec: (3 * ta) / 19,
+    wordGapSec: (7 * ta) / 19,
+  };
+}
+
+/**
  * Bỏ dấu tiếng Việt bằng chuẩn hóa NFD và chuyển đ/Đ thành d/D.
  */
 export function normalizeVietnameseText(input) {

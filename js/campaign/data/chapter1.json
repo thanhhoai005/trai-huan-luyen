@@ -1,0 +1,782 @@
+{
+  "meta": {
+    "id": "ch1",
+    "title": "Tiếng gõ đầu tiên",
+    "version": "2.3",
+    "lang": "vi",
+    "setting": {
+      "label": "Gò Tháp – Đồng Tháp Mười",
+      "genericLabel": "vùng bưng biền Đồng Tháp Mười",
+      "years": "khoảng 1946–1948",
+      "showYearsDefault": false
+    },
+    "palette": {
+      "rungTram": "#2F4A2F",
+      "denDau": "#E9B44C",
+      "nauGiay": "#D9C8A0",
+      "giayCu": "#E8DCC0",
+      "mucNau": "#2B2118",
+      "doCo": "#B3202A",
+      "vangSao": "#F2C230",
+      "tinHieu": "#6FD08C"
+    },
+    "placeholders": {
+      "{xh}": "player.honorific (anh | chị | bạn)"
+    }
+  },
+  "characters": {
+    "thay_sau": {
+      "name": "Thầy Sáu",
+      "full": "Nguyễn Văn Sáu",
+      "calls_player": "con",
+      "signature": "Tai nghe trước, tay làm sau."
+    },
+    "ut_lua": {
+      "name": "Út Lụa",
+      "full": "Lê Thị Lụa",
+      "age_in_ch1": "khoảng 16–17",
+      "calls_self": "em",
+      "calls_player": "{xh}",
+      "signature": "Tai thỏ hay tai trâu, vô ca là biết!"
+    },
+    "anh_ca": {
+      "name": "Anh Cả Thạch",
+      "full": "Trần Văn Thạch",
+      "calls_player": "em",
+      "signature": "Chậm một nhịp còn sửa được. Gửi nhầm thì không."
+    }
+  },
+  "letters": [
+    {
+      "ch": "K",
+      "code": "-.-",
+      "glyph": "−·−",
+      "read": "te-tích-te",
+      "mnemonic": "cái cây có quả nhỏ ở giữa hai nhánh dài",
+      "lesson": 1
+    },
+    {
+      "ch": "M",
+      "code": "--",
+      "glyph": "−−",
+      "read": "te-te",
+      "mnemonic": "hai cây cầu tre nối liền hai bờ",
+      "lesson": 1
+    },
+    {
+      "ch": "R",
+      "code": ".-.",
+      "glyph": "·−·",
+      "read": "tích-te-tích",
+      "mnemonic": "một thanh gỗ nằm giữa hai chốt",
+      "lesson": 2
+    },
+    {
+      "ch": "S",
+      "code": "...",
+      "glyph": "···",
+      "read": "tích-tích-tích",
+      "mnemonic": "ba giọt mưa rơi trên lá chuối",
+      "lesson": 3
+    },
+    {
+      "ch": "U",
+      "code": "..-",
+      "glyph": "··−",
+      "read": "tích-tích-te",
+      "mnemonic": "hai giọt rơi rồi một vệt nước chảy dài",
+      "lesson": 4
+    },
+    {
+      "ch": "A",
+      "code": ".-",
+      "glyph": "·−",
+      "read": "tích-te",
+      "mnemonic": "giọt sương rơi xuống rồi trượt dọc theo chiếc lá",
+      "lesson": 5
+    },
+    {
+      "ch": "P",
+      "code": ".--.",
+      "glyph": "·−−·",
+      "read": "tích-te-te-tích",
+      "mnemonic": "phong thư buộc dây hai đầu",
+      "lesson": 6
+    },
+    {
+      "ch": "T",
+      "code": "-",
+      "glyph": "−",
+      "read": "te",
+      "mnemonic": "một cây cầu khỉ nằm ngang",
+      "lesson": 7
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "new": ["K", "M"],
+      "mode": "choice2",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 8 },
+      "scene": "S2",
+      "pool": ["K", "M"],
+      "newShare": 0.4
+    },
+    {
+      "id": 2,
+      "new": ["R"],
+      "mode": "choice3",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 8 },
+      "scene": "S3",
+      "pool": ["K", "M", "R"],
+      "newShare": 0.4
+    },
+    {
+      "id": 3,
+      "new": ["S"],
+      "mode": "rainEcho",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 10 },
+      "scene": "S3",
+      "pool": ["K", "M", "R", "S"],
+      "newShare": 0.4
+    },
+    {
+      "id": 4,
+      "new": ["U"],
+      "mode": "pad",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 10 },
+      "focusPair": ["S", "U"],
+      "scene": "S3",
+      "pool": ["K", "M", "R", "S", "U"],
+      "newShare": 0.4
+    },
+    {
+      "id": 5,
+      "new": ["A"],
+      "mode": "pad",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 12 },
+      "firstWordEvent": "MAU",
+      "scene": "S4",
+      "pool": ["K", "M", "R", "S", "U", "A"],
+      "newShare": 0.4
+    },
+    {
+      "id": 6,
+      "new": ["P"],
+      "mode": "duel",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 12 },
+      "scene": "S4",
+      "pool": ["K", "M", "R", "S", "U", "A", "P"],
+      "newShare": 0.4
+    },
+    {
+      "id": 7,
+      "new": ["T"],
+      "mode": "pad",
+      "questions": 10,
+      "speed": { "charWpm": 18, "effWpm": 14 },
+      "scene": "S5",
+      "pool": ["K", "M", "R", "S", "U", "A", "P", "T"],
+      "newShare": 0.4
+    }
+  ],
+  "wordbank": {
+    "afterLesson5": ["MAU", "SAU", "MUA", "SAM"],
+    "afterLesson6": ["MAP", "SAP", "SUP"],
+    "afterLesson7": ["MAT", "TAP", "TRAM"],
+    "boss": ["TRAM SAU", "SAU", "SAP MUA", "TAP"],
+    "convention": {
+      "SAU": "đã nhận",
+      "TAP": "tập kết"
+    },
+    "note": "Chương 1 viết không dấu. Từ mới chỉ được dùng sau khi mọi ký tự của nó đã mở khóa."
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "Đường lên lán",
+      "type": "read",
+      "minutes": "2-3",
+      "bg": "bung_bien_sang_suong",
+      "ambient": ["gio_dong", "con_trung", "nuoc_bung"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Cơn mưa rào vừa dứt trên vùng bưng biền Gò Tháp – Đồng Tháp Mười. Bạn men theo con đường đất nhỏ xuyên qua rặng tràm, cỏ sậy và những chiếc cầu khỉ bắc qua kênh nước. Trên vai là chiếc ba lô vải đã sờn, bên trong có một cuốn sổ nhỏ bọc vải."
+        },
+        {
+          "k": "do",
+          "action": "tapHotspot",
+          "id": "dau_di_duong",
+          "prompt": "Chạm vào nhánh sậy buộc ở ngã ba",
+          "reveal": "Ở ngã ba bị sậy che khuất, một nhánh sậy buộc gọn chỉ hướng vào lán. Ai đó đi trước đã để lại dấu cho người đi sau.",
+          "codexHint": "Dấu đi đường: người đi trước để lại cho người đi sau. (Trại huấn luyện sẽ dạy riêng ở phần mở rộng.)",
+          "optional": true
+        },
+        {
+          "k": "narr",
+          "text": "Xa xa vọng lại một âm thanh đều đặn, ngắn dài có nhịp, như ai đó đang nói chuyện bằng tiếng còi điện."
+        },
+        {
+          "k": "do",
+          "action": "chooseHonorific",
+          "prompt": "Bạn muốn được gọi là:",
+          "options": ["anh", "chị", "bạn"],
+          "default": "bạn"
+        },
+        {
+          "k": "do",
+          "action": "pickSouvenir",
+          "prompt": "Trước khi bước vào lán, bạn chạm vào món đồ mang theo bên mình:",
+          "options": [
+            { "id": "pencil", "label": "Cây bút chì cụt" },
+            { "id": "can", "label": "Chiếc ca sắt móp" },
+            { "id": "scarf", "label": "Chiếc khăn rằn cũ" }
+          ]
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Lính mới hả? Đi nhẹ thôi. Thầy Sáu nghe tiếng bước chân là biết ai tới."
+        },
+        {
+          "k": "choice",
+          "id": "s1_reply",
+          "options": [
+            { "label": "Tiếng gì vậy em?" },
+            { "label": "Mình tới học báo vụ." }
+          ],
+          "allBranchesMergeTo": "next_beat"
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Tiếng đó á? Thầy Sáu đang thử máy gọi cả vùng bưng đấy. Vô đi, rồi {xh} biết!"
+        }
+      ],
+      "passCondition": "Đọc hết, chọn xưng hô và vật mang theo."
+    },
+    {
+      "id": "S2",
+      "title": "Hai tiếng đầu tiên",
+      "type": "lesson",
+      "lessons": [1],
+      "minutes": "2-3",
+      "bg": "lan_tram_ban_ngay",
+      "ambient": ["con_trung", "den_dau"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Trong lán tràm mái lá, trên chiếc bàn tre đặt một bộ phím điện báo (gọi là ma-níp) nối với còi điện. Ngọn đèn dầu cháy đều."
+        },
+        {
+          "k": "narr",
+          "text": "Thầy Sáu ngồi quay lưng, đầu cúi, ngón tay nhấp nhẹ lên phím. Nghe tiếng bước chân, Thầy không quay lại."
+        },
+        {
+          "k": "say",
+          "who": "thay_sau",
+          "text": "Ngồi xuống. Bỏ cuốn sổ lên bàn, mà đừng mở vội."
+        },
+        {
+          "k": "say",
+          "who": "thay_sau",
+          "text": "Hôm nay chỉ học hai tiếng. Một tiếng ngắn gọi là tích. Một tiếng dài gấp ba gọi là te. Cùng một giọng, chỉ khác độ dài."
+        },
+        {
+          "k": "do",
+          "action": "demoTone",
+          "pattern": "-.-",
+          "label": "Nghe Thầy gõ"
+        },
+        {
+          "k": "choice",
+          "id": "s2_q",
+          "options": [
+            {
+              "label": "Có bảng để con học thuộc không thầy?",
+              "reply": {
+                "who": "thay_sau",
+                "text": "Bảng để sau. Con nghe trước."
+              }
+            },
+            {
+              "label": "Con nhớ bằng cách nào ạ?",
+              "reply": {
+                "who": "thay_sau",
+                "text": "Đừng đếm. Hồi nhỏ con có đếm bước chân mẹ đi chợ về không? Không. Mà con vẫn nhận ra. Nghe nhiều là nhớ."
+              }
+            }
+          ]
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 1
+        },
+        {
+          "k": "say",
+          "who": "thay_sau",
+          "text": "Được rồi. Hai tiếng này giờ là của con."
+        }
+      ],
+      "passCondition": "Bài 1 đạt từ 80% (8/10)."
+    },
+    {
+      "id": "S3",
+      "title": "Đêm đầu tiên",
+      "type": "lesson",
+      "lessons": [2, 3, 4],
+      "minutes": "3-5",
+      "bg": "lan_dem_mua",
+      "ambient": ["mua_la_chuoi", "den_dau"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Đêm. Mưa trở lại, mái lá rỉ nước. Út Lụa trùm tấm chăn mỏng ngồi cạnh bạn."
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Nghe không? Mưa cũng biết nói."
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 2
+        },
+        {
+          "k": "narr",
+          "text": "Ba giọt mưa rơi xuống lá chuối: tích-tích-tích. Chữ S."
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 3
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 4
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Sau này em muốn làm giao liên. Đi khắp vùng bưng, mang tin cho mọi người."
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Ở nhà em còn đứa em nhỏ. Chắc giờ nó ngủ rồi. {xh} có viết thư về nhà không?"
+        },
+        {
+          "k": "do",
+          "action": "writeLetter",
+          "maxChars": 80,
+          "skippable": true,
+          "hint": "Chỉ lưu trên máy của bạn. Đừng ghi thông tin cá nhân nhạy cảm.",
+          "placeholder": "Một dòng gửi về nhà…"
+        },
+        {
+          "k": "narr",
+          "text": "Trước khi tắt đèn, Thầy Sáu nhấp một tín hiệu chào ngủ ngắn lên phím. Nhịp gõ của Thầy hơi ngập ngừng ở tiếng cuối."
+        },
+        {
+          "k": "do",
+          "action": "codexNote",
+          "id": "nhip_thay_sau",
+          "text": "Ghi chú chưa rõ: nhịp gõ của Thầy Sáu.",
+          "recordRhythm": true
+        }
+      ],
+      "passCondition": "Bài 2, 3, 4 đạt từ 80% mỗi bài."
+    },
+    {
+      "id": "S4",
+      "title": "Thi tai với Út Lụa",
+      "type": "lesson",
+      "lessons": [5, 6],
+      "minutes": "2-4",
+      "bg": "hien_lan_sang",
+      "ambient": ["chim_sang", "gio_dong"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Sáng sớm, nắng xuyên qua tán lá. Hai người ngồi xếp bằng trước hiên lán."
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Thi nhé. Ai nhận ra chữ trước thì được phần cơm cháy. Tai thỏ hay tai trâu, thử là biết."
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 5
+        },
+        {
+          "k": "do",
+          "action": "firstWordEvent",
+          "word": "MAU",
+          "successText": "Chữ phát sáng. Bạn vừa nghe ra một từ thật.",
+          "nod": "thay_sau"
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 6,
+          "duel": true
+        },
+        {
+          "k": "choice",
+          "id": "s4_result",
+          "options": [
+            {
+              "cond": "win",
+              "reply": {
+                "who": "ut_lua",
+                "text": "Tai thỏ đấy! Phần cơm cháy của {xh} đó."
+              },
+              "badge": "tai_tho"
+            },
+            {
+              "cond": "lose",
+              "reply": {
+                "who": "ut_lua",
+                "text": "Lần sau em nhường. Nửa phần cơm cháy, chia nhau."
+              },
+              "badge": "chiu_kho"
+            }
+          ]
+        }
+      ],
+      "duel": {
+        "rounds": 10,
+        "baseReactionSec": 2.2,
+        "adjustPerRoundSec": 0.2,
+        "clampSec": [1.2, 3.0],
+        "accuracy": 0.85,
+        "winIfPlayerScoreAtLeast": 6,
+        "tieCountsAs": "win",
+        "taunts": [
+          "Tai thỏ đấy!",
+          "Chậm là em ăn hết cơm cháy!",
+          "Ê, ăn gian hả?"
+        ]
+      },
+      "passCondition": "Bài 5 đạt từ 80%. Duel không chặn truyện: thắng hay thua đều đi tiếp."
+    },
+    {
+      "id": "S5",
+      "title": "Lệnh từ Anh Cả",
+      "type": "lesson",
+      "lessons": [7],
+      "minutes": "2-3",
+      "bg": "lan_chieu_muon",
+      "ambient": ["gio_noi_mua", "con_trung"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Chiều muộn. Mây đen kéo thấp. Anh Cả Thạch bước vào lán, áo ướt một bên vai."
+        },
+        {
+          "k": "say",
+          "who": "anh_ca",
+          "text": "Thầy Sáu phải đi họp ở trạm khác. Tối nay chỉ còn em ngồi máy."
+        },
+        {
+          "k": "say",
+          "who": "anh_ca",
+          "text": "Trạm bên kia kênh, tên là trạm Sau, sẽ gọi sang. Em chỉ cần giữ liên lạc đúng ba phút. Chậm một nhịp còn sửa được. Gửi nhầm thì không."
+        },
+        {
+          "k": "choice",
+          "id": "s5_q",
+          "options": [
+            {
+              "label": "Em mới học có một ngày…",
+              "reply": {
+                "who": "anh_ca",
+                "text": "Ai cũng bắt đầu bằng một ngày."
+              }
+            }
+          ]
+        },
+        {
+          "k": "do",
+          "action": "runLesson",
+          "lesson": 7
+        },
+        {
+          "k": "do",
+          "action": "prepChoice",
+          "tasks": [
+            {
+              "id": "review",
+              "label": "Ôn lại 3 ký tự hay nhầm",
+              "effect": "Nếu làm trước phần tập gõ: +1 mức đèn khi bắt đầu cảnh sau."
+            },
+            {
+              "id": "keypractice",
+              "label": "Tập gõ phím",
+              "effect": "Gõ đúng 5 ký tự mẫu theo hướng dẫn."
+            }
+          ],
+          "mustDoBoth": true,
+          "bonusIfFirst": {
+            "review": { "lampBonus": 1 }
+          }
+        }
+      ],
+      "passCondition": "Bài 7 đạt từ 80%; làm đủ 2 phần chuẩn bị."
+    },
+    {
+      "id": "S6",
+      "title": "Ba phút giữ liên lạc",
+      "type": "boss",
+      "minutes": "3",
+      "bg": "ban_may_dem_mua",
+      "ambient": ["mua_to", "set_xa", "den_dau"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Đêm. Mưa lớn trên vùng bưng Gò Tháp. Bàn máy, đèn dầu, chiếc đồng hồ chỉ 3:00."
+        },
+        {
+          "k": "do",
+          "action": "souvenirCallback",
+          "map": {
+            "scarf": "Bạn lấy chiếc khăn rằn lau lòng bàn tay đang run, rồi đặt tay lên phím.",
+            "can": "Út Lụa rót nửa ca nước chè ấm vào chiếc ca sắt của bạn: “Uống đi cho tỉnh.”",
+            "pencil": "Bạn kẹp cây bút chì cụt bên tờ giấy ghi điện, sẵn sàng."
+          }
+        },
+        {
+          "k": "do",
+          "action": "bossRun"
+        }
+      ],
+      "boss": {
+        "totalSeconds": 180,
+        "lamp": {
+          "start": 3,
+          "startWithReviewBonus": 4,
+          "lossPerError": 1,
+          "timeoutCountsAs": "error"
+        },
+        "steps": [
+          {
+            "n": 1,
+            "mode": "receive",
+            "expect": "TRAM SAU",
+            "windowSec": 50,
+            "text": "Đài trạm Sau gọi sang."
+          },
+          {
+            "n": 2,
+            "mode": "send",
+            "expect": "SAU",
+            "windowSec": 40,
+            "prompt": "Anh Cả nhắn qua tờ giấy: “Trả lời: SAU.”"
+          },
+          {
+            "n": 3,
+            "mode": "receive",
+            "expect": "SAP MUA",
+            "windowSec": 45,
+            "text": "Sấm làm mờ một đoạn âm thanh.",
+            "noise": "thunder",
+            "replayCostSec": 10
+          },
+          {
+            "n": 4,
+            "mode": "send",
+            "expect": "TAP",
+            "windowSec": 45,
+            "prompt": "Anh Cả: “Trả lời: TAP.”"
+          }
+        ],
+        "conventions": {
+          "SAU": "đã nhận",
+          "TAP": "tập kết"
+        },
+        "onFail": {
+          "line": {
+            "who": "ut_lua",
+            "text": "Còn que diêm đây. Làm lại từ chỗ vừa rồi."
+          },
+          "retryFrom": "currentStep",
+          "freeHint": 1
+        },
+        "onSuccess": {
+          "line": {
+            "who": "ut_lua",
+            "text": "Trạm Sau vừa gõ cảm ơn rồi!"
+          },
+          "effect": "lamp_flare_then_reply_tone"
+        }
+      },
+      "passCondition": "Hoàn thành 4 bước; thất bại chỉ làm lại bước đang dở."
+    },
+    {
+      "id": "S7",
+      "title": "Trang đầu tiên",
+      "type": "read",
+      "minutes": "1-2",
+      "bg": "lan_rang_dong",
+      "ambient": ["chim_sang", "con_trung"],
+      "beats": [
+        {
+          "k": "narr",
+          "text": "Rạng sáng, mưa đã tạnh. Sương mỏng và ánh nắng đầu tiên chiếu vào lán."
+        },
+        {
+          "k": "narr",
+          "text": "Thầy Sáu trở về, ướt sũng. Thầy đọc bản ghi bạn viết suốt đêm, gật đầu, không nói gì một lúc."
+        },
+        {
+          "k": "do",
+          "action": "souvenirCallbackS7",
+          "map": {
+            "pencil": "Thầy lặng lẽ gọt lại ngòi chì cho bạn, rồi mới đưa cuốn sổ.",
+            "can": "Thầy rót chè vào chiếc ca sắt của bạn: “Uống cho ấm.”",
+            "scarf": "Thầy vắt chiếc khăn rằn khô lên vai bạn, rồi mới đưa cuốn sổ."
+          }
+        },
+        {
+          "k": "narr",
+          "text": "Thầy mở cuốn sổ, viết bảng 8 ký tự bằng bút mực lên trang đầu. Bạn viết thêm mẹo nhớ của riêng mình."
+        },
+        {
+          "k": "do",
+          "action": "stampPage",
+          "page": 1,
+          "sfx": "cach",
+          "text": "Báo vụ hạng Ba"
+        },
+        {
+          "k": "say",
+          "who": "thay_sau",
+          "text": "Tai con đã biết nghe rồi. Giờ học cách đợi."
+        },
+        {
+          "k": "say",
+          "who": "thay_sau",
+          "text": "Út, cuốn sổ này con giữ. Khi nào có người cần học tiếp, con mang đi."
+        },
+        {
+          "k": "say",
+          "who": "ut_lua",
+          "text": "Dạ. Con giữ kỹ."
+        },
+        {
+          "k": "narr",
+          "text": "Cuốn sổ được gói lại bằng vải, nằm yên trong ba lô của một cô giao liên nhỏ. Hơn mười năm sau, nó mới lên đường."
+        },
+        {
+          "k": "do",
+          "action": "endChapter",
+          "showDisclaimer": true
+        }
+      ],
+      "passCondition": "Xem hết hoặc bấm “Bỏ qua cắt cảnh”."
+    }
+  ],
+  "sidequest": {
+    "id": "trang_giay_that_lac",
+    "title": "Tìm trang giấy bị thất lạc",
+    "optional": true,
+    "layer": 2,
+    "where": "Mảnh giấy dưới bàn tre ở lán (hiện từ Cảnh 2, đọc được sau khi qua Bài 7)",
+    "scrap": {
+      "code": ["--", ".-", "-"],
+      "answer": "MAT"
+    },
+    "reward": {
+      "codexNote": "Thầy Sáu: “Nhịp của mỗi người giống như dấu vân tay. Con gõ nhiều, nhịp con sẽ là của con.”",
+      "seeds": "Chương 4 (nhận ra người gõ qua nhịp)"
+    }
+  },
+  "rewards": {
+    "rank": "Báo vụ hạng Ba",
+    "mainBadge": {
+      "id": "ngon_den_khong_tat",
+      "name": "Ngọn đèn không tắt",
+      "when": "Hoàn thành Chương 1"
+    },
+    "subBadges": [
+      {
+        "id": "tai_tho",
+        "name": "Tai Thỏ",
+        "when": "Thắng Út Lụa (điểm của bạn ≥ 6/10)"
+      },
+      {
+        "id": "chiu_kho",
+        "name": "Chịu khó",
+        "when": "Thua Út Lụa nhưng vẫn chơi hết"
+      },
+      {
+        "id": "tu_dau_tien",
+        "name": "Từ đầu tiên",
+        "when": "Nghe ra từ MAU ở Cảnh 4"
+      },
+      {
+        "id": "binh_tinh",
+        "name": "Bình tĩnh",
+        "when": "Cảnh 6 không mất mức đèn nào"
+      },
+      {
+        "id": "thanh_thao_ch1",
+        "name": "Thành thạo Chương 1",
+        "when": "Cả 7 bài đạt từ 90% (câu không dùng gợi ý)"
+      }
+    ],
+    "memoryItem": {
+      "slot": 1,
+      "from": "souvenir"
+    },
+    "codexPage": 1
+  },
+  "codexPage1": {
+    "title": "Trang 1",
+    "table": "letters",
+    "handwritten": "Tai nghe trước, tay làm sau.",
+    "extras": ["vết cà phê", "dấu đỏ", "dòng thư của người chơi"],
+    "playerLetterField": "letter",
+    "hiddenNotes": ["nhip_thay_sau"]
+  },
+  "ui": {
+    "disclaimerText": "Câu chuyện, bối cảnh không có thật, chỉ xây dựng hư cấu cho phù hợp mạch truyện.",
+    "disclaimerPlaces": [
+      "màn mở đầu chế độ Chiến dịch",
+      "cuối mỗi chương",
+      "chân trang chế độ Chiến dịch"
+    ],
+    "buttons": {
+      "hearAgain": "Nghe lại",
+      "hint": "Gợi ý",
+      "skip": "Bỏ qua cắt cảnh",
+      "slow": "Chế độ chậm",
+      "sendLetter": "Gửi chữ",
+      "endWord": "Hết từ",
+      "tich": "tích",
+      "te": "te"
+    },
+    "feedbackCorrect": [
+      "Đúng rồi.",
+      "Tai tốt đấy.",
+      "Nghe ra rồi nè!"
+    ],
+    "feedbackWrong": [
+      "Chưa phải, nghe lại nhé.",
+      "Nhịp này gần giống lắm đấy.",
+      "Thở chậm, nghe tiếp."
+    ]
+  }
+}
