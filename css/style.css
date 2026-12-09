@@ -1,0 +1,1144 @@
+/* ==========================================================================
+   Trạm Tín Hiệu Morse — Phong cách bảng điều khiển vô tuyến & trại huấn luyện
+   Ưu tiên độ tương phản cao ngoài nắng, mobile-first, hỗ trợ sáng/tối tự động
+   ========================================================================== */
+
+:root {
+  --bg-page: #edf2f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e2e8f0;
+  --bg-muted: #f4f7fa;
+  --bg-header: #0f2137;
+  --bg-header-panel: #172e4b;
+
+  --text-primary: #0b1829;
+  --text-secondary: #2c425e;
+  --text-muted: #4e6582;
+  --text-on-dark: #f4f7fb;
+  --text-on-dark-muted: #b5c6dc;
+
+  --border-color: #c1cede;
+  --border-strong: #7b93b0;
+
+  --navy-btn: #152e4d;
+  --navy-btn-hover: #1f416d;
+  --navy-btn-text: #ffffff;
+
+  --signal-amber: #f59e0b;
+  --signal-amber-bright: #facc15;
+  --signal-amber-deep: #d97706;
+  --signal-amber-soft: #fef3c7;
+  --signal-amber-border: #d97706;
+  --signal-ink: #0f172a;
+
+  --success-text: #146c2e;
+  --success-bg: #dcfce7;
+  --success-border: #22c55e;
+
+  --danger-text: #a61b1b;
+  --danger-bg: #fee2e2;
+  --danger-border: #ef4444;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 3px rgba(11, 24, 41, 0.08);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0a121e;
+    --bg-surface: #122033;
+    --bg-subtle: #1a2d47;
+    --bg-muted: #0e1929;
+    --bg-header: #08101b;
+    --bg-header-panel: #122136;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #93a8c4;
+
+    --border-color: #283f5e;
+    --border-strong: #48668f;
+
+    --navy-btn: #254773;
+    --navy-btn-hover: #315b91;
+    --navy-btn-text: #f8fafc;
+
+    --signal-amber: #f59e0b;
+    --signal-amber-bright: #fde047;
+    --signal-amber-deep: #fbbf24;
+    --signal-amber-soft: rgba(250, 204, 21, 0.16);
+    --signal-amber-border: #f59e0b;
+    --signal-ink: #0b1320;
+
+    --success-text: #86efac;
+    --success-bg: rgba(34, 197, 94, 0.18);
+    --success-border: #22c55e;
+
+    --danger-text: #fca5a5;
+    --danger-bg: rgba(239, 68, 68, 0.2);
+    --danger-border: #ef4444;
+
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Focus rõ ràng cho bàn phím */
+:focus-visible {
+  outline: 3px solid var(--signal-amber-bright);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--signal-amber-bright);
+  color: #0b1320;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+/* ==========================================================================
+   Header & Cài đặt chung
+   ========================================================================== */
+
+.station-header {
+  background-color: var(--bg-header);
+  color: var(--text-on-dark);
+  border-bottom: 2px solid #243b58;
+}
+
+.header-inner {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.station-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal-amber-bright);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+/* Hộp đèn tín hiệu */
+.signal-housing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #08121f;
+  border: 1px solid #2d4668;
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+}
+
+.signal-lamp {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #2b384b;
+  border: 2px solid #4c6280;
+  flex-shrink: 0;
+  transition: background-color 0.03s linear, box-shadow 0.03s linear, border-color 0.03s linear;
+}
+
+.signal-lamp.is-lit {
+  background-color: var(--signal-amber-bright);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(250, 204, 21, 0.85);
+}
+
+.signal-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.signal-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.signal-unit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-on-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-signal-test {
+  appearance: none;
+  border: 1px solid #456287;
+  background-color: var(--bg-header-panel);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  min-height: 34px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-signal-test:hover {
+  background-color: #233f63;
+}
+
+.btn-signal-test.is-playing {
+  background-color: var(--signal-amber-bright);
+  border-color: var(--signal-amber-bright);
+  color: #0b1320;
+}
+
+/* Thanh trượt tốc độ & cao độ */
+.global-settings {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  background-color: var(--bg-header-panel);
+  border: 1px solid #284263;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+@media (min-width: 600px) {
+  .global-settings {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+
+.setting-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.setting-header label {
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+
+.setting-output {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--signal-amber-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--signal-amber-bright);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Thanh điều hướng Tab
+   ========================================================================== */
+
+.tab-bar-wrap {
+  background-color: #0b1829;
+  border-top: 1px solid #1d334f;
+}
+
+.module-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px 0;
+  scrollbar-width: thin;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tab-btn:hover:not(:disabled) {
+  background-color: #162b46;
+  color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: var(--signal-amber-bright);
+  color: #0b1320;
+  border-color: var(--signal-amber-bright);
+}
+
+.tab-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  color: #94a3b8;
+}
+
+.tab-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #1e334d;
+  color: #cbd5e1;
+  border: 1px solid #355073;
+}
+
+/* ==========================================================================
+   Khung nội dung chính & Thẻ (Cards)
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  padding-top: 18px;
+  padding-bottom: 32px;
+}
+
+.module-panel[hidden] {
+  display: none !important;
+}
+
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+}
+
+.card-title {
+  margin: 0 0 10px 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Nút bấm dùng chung */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.12s ease, transform 0.06s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--navy-btn);
+  border-color: var(--navy-btn);
+  color: var(--navy-btn-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--navy-btn-hover);
+}
+
+.btn-amber {
+  background-color: var(--signal-amber-bright);
+  border-color: var(--signal-amber-border);
+  color: var(--signal-ink);
+}
+
+.btn-amber:hover:not(:disabled) {
+  background-color: var(--signal-amber);
+}
+
+/* ==========================================================================
+   Biểu diễn hình mã Morse (chấm tròn nhỏ, gạch dài)
+   ========================================================================== */
+
+.morse-visual {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  vertical-align: middle;
+}
+
+.morse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.morse-dash {
+  display: inline-block;
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: currentColor;
+}
+
+.morse-visual-lg {
+  gap: 10px;
+}
+
+.morse-visual-lg .morse-dot {
+  width: 16px;
+  height: 16px;
+}
+
+.morse-visual-lg .morse-dash {
+  width: 46px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Tab 1: Bảng mã (Reference)
+   ========================================================================== */
+
+.ref-group {
+  margin-bottom: 20px;
+}
+
+.ref-group-title {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 540px) {
+  .ref-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px;
+  }
+}
+
+.ref-cell {
+  appearance: none;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  min-height: 76px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.ref-cell:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-muted);
+}
+
+.ref-cell.is-playing {
+  background-color: var(--signal-amber-soft);
+  border-color: var(--signal-amber-border);
+}
+
+.ref-char {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ref-visual-wrap {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  min-height: 12px;
+}
+
+.ref-cell.is-playing .ref-visual-wrap {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Tab 2: Luyện nghe theo phương pháp Koch
+   ========================================================================== */
+
+.koch-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.koch-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.koch-level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.koch-level-badge {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.koch-char-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.koch-chip {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.koch-chip.is-weak {
+  border-color: var(--signal-amber-border);
+  background-color: var(--signal-amber-soft);
+}
+
+.koch-chip-acc {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.koch-weak-hint {
+  margin: 10px 0 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+  border-left: 3px solid var(--signal-amber);
+}
+
+.koch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 18px 14px;
+}
+
+.koch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.koch-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+}
+
+.stat-pill.stat-correct {
+  color: var(--success-text);
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.stat-pill.stat-wrong {
+  color: var(--danger-text);
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.koch-feedback-box {
+  min-height: 86px;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-color);
+  background-color: var(--bg-muted);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.koch-feedback-box.is-correct {
+  border-style: solid;
+  border-color: var(--success-border);
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.koch-feedback-box.is-wrong {
+  border-style: solid;
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.koch-feedback-main {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.koch-feedback-sub {
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Bàn phím ảo dùng chung cho Luyện nghe & Chơi 60 giây */
+.virtual-keyboard {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .virtual-keyboard {
+    grid-template-columns: repeat(9, 1fr);
+    gap: 8px;
+  }
+}
+
+.vk-key {
+  appearance: none;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  min-height: 46px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.08s ease, border-color 0.08s ease;
+}
+
+.vk-key:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.vk-key:active:not(:disabled) {
+  background-color: var(--signal-amber-soft);
+  border-color: var(--signal-amber-border);
+}
+
+.vk-key:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background-color: var(--bg-muted);
+}
+
+.vk-key.is-correct {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.vk-key.is-wrong {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+/* ==========================================================================
+   Tab 3: Dịch hai chiều & Phím gõ Morse
+   ========================================================================== */
+
+.translator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .translator-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.text-input {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.text-input.mono-input {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.output-box {
+  margin-top: 12px;
+  padding: 12px;
+  min-height: 74px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  word-break: break-word;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+.output-placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.helper-note {
+  margin: 8px 0 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.helper-note.is-warning {
+  color: var(--signal-amber-deep);
+  font-weight: 600;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Khu vực phím gõ Morse (Straight Key) */
+.keyer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.keyer-guide {
+  max-width: 520px;
+  margin: 0 0 16px 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.telegraph-key {
+  appearance: none;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 5px solid var(--border-strong);
+  background-color: var(--navy-btn);
+  color: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 6px 0 rgba(11, 24, 41, 0.35), 0 8px 18px rgba(11, 24, 41, 0.2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: background-color 0.04s linear, transform 0.04s linear, box-shadow 0.04s linear;
+}
+
+.telegraph-key:hover {
+  background-color: var(--navy-btn-hover);
+}
+
+.telegraph-key.is-pressed {
+  background-color: var(--signal-amber-bright);
+  border-color: #ffffff;
+  color: #0b1320;
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(11, 24, 41, 0.35), 0 0 24px rgba(250, 204, 21, 0.65);
+}
+
+.telegraph-key-label {
+  font-size: 1.12rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.telegraph-key-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.keyer-status {
+  margin-top: 12px;
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Tab 4: Chơi 60 giây
+   ========================================================================== */
+
+.game-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 520px) {
+  .game-mode-switch {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mode-option-btn {
+  appearance: none;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 12px 14px;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mode-option-btn[aria-pressed="true"] {
+  border-color: var(--signal-amber-border);
+  background-color: var(--signal-amber-soft);
+}
+
+.mode-option-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.game-hud {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 560px) {
+  .game-hud {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hud-box {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 14px;
+  min-height: 170px;
+  justify-content: center;
+  gap: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-muted);
+  border: 1.5px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.game-prompt-box {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.game-feedback-line {
+  min-height: 26px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.game-feedback-line.is-correct {
+  color: var(--success-text);
+}
+
+.game-feedback-line.is-wrong {
+  color: var(--danger-text);
+}
+
+.new-record-banner {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--signal-amber-bright);
+  color: #0b1320;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 2px solid var(--signal-amber-border);
+}
+
+/* ==========================================================================
+   Footer & Tôn trọng prefers-reduced-motion
+   ========================================================================== */
+
+.station-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  padding: 14px 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer-inner p {
+  margin: 0;
+  text-align: center;
+}
+
+.noscript-alert {
+  padding: 16px;
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

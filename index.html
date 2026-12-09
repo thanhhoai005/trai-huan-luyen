@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạm Tín Hiệu Morse — Học, Luyện Nghe &amp; Trò Chơi</title>
+  <meta name="description" content="Website học mã Morse bằng tiếng Việt: bảng mã quốc tế, luyện nghe theo phương pháp Koch, dịch hai chiều, bàn gõ tín hiệu và trò chơi 60 giây.">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#module-panels">Chuyển đến nội dung chính</a>
+
+  <header class="station-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <span class="station-tag">TRẠM TÍN HIỆU</span>
+          <h1 class="site-title">Học Mã Morse</h1>
+        </div>
+
+        <div class="signal-housing" aria-live="off">
+          <span id="signal-lamp" class="signal-lamp" role="img" aria-label="Đèn tín hiệu Morse"></span>
+          <div class="signal-meta">
+            <span class="signal-label">Đèn tín hiệu</span>
+            <span id="unit-readout" class="signal-unit">1 chấm = 100 ms</span>
+          </div>
+          <button type="button" id="test-stop-btn" class="btn-signal-test">Nghe thử</button>
+        </div>
+      </div>
+
+      <section class="global-settings" aria-label="Cài đặt âm thanh chung">
+        <div class="setting-control">
+          <div class="setting-header">
+            <label for="wpm-slider">Tốc độ phát</label>
+            <output id="wpm-value" for="wpm-slider" class="setting-output">12 từ/phút</output>
+          </div>
+          <input
+            type="range"
+            id="wpm-slider"
+            min="5"
+            max="30"
+            step="1"
+            value="12"
+          >
+        </div>
+
+        <div class="setting-control">
+          <div class="setting-header">
+            <label for="freq-slider">Cao độ âm</label>
+            <output id="freq-value" for="freq-slider" class="setting-output">600 Hz</output>
+          </div>
+          <input
+            type="range"
+            id="freq-slider"
+            min="400"
+            max="900"
+            step="10"
+            value="600"
+          >
+        </div>
+      </section>
+    </div>
+
+    <nav class="tab-bar-wrap" aria-label="Các khu vực học và luyện tập">
+      <div class="container">
+        <div id="module-tabs" class="module-tabs" role="tablist"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="module-panels" class="container main-content" tabindex="-1">
+    <noscript>
+      <p class="noscript-alert">Trình duyệt cần bật JavaScript để phát âm thanh và sử dụng các bài luyện mã Morse.</p>
+    </noscript>
+  </main>
+
+  <footer class="station-footer">
+    <div class="container footer-inner">
+      <p>Quy tắc thời gian chuẩn: chấm = 1 đơn vị · gạch = 3 · nghỉ giữa nét = 1 · giữa chữ = 3 · giữa từ = 7 (1 đơn vị = 1,2 / WPM giây).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (!window.__MORSE_APP_READY__ && window.location.protocol === 'file:') {
+        var main = document.getElementById('module-panels');
+        if (main) {
+          main.innerHTML =
+            '<div class="card">' +
+            '<h2 class="card-title">Chạy qua máy chủ tĩnh để nạp ES Modules</h2>' +
+            '<p class="panel-desc">Trình duyệt chặn nạp <code>&lt;script type="module"&gt;</code> trực tiếp qua giao thức <code>file://</code>. Hãy mở thư mục dự án và chạy một lệnh máy chủ tĩnh đơn giản:</p>' +
+            '<pre class="output-box">powershell -ExecutionPolicy Bypass -File .\\server.ps1</pre>' +
+            '<p class="helper-note">Hoặc dùng <code>python -m http.server 8080</code> rồi mở <strong>http://localhost:8080</strong> trên trình duyệt.</p>' +
+            '</div>';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
