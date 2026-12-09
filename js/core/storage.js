@@ -23,6 +23,8 @@ const DEFAULT_GAME = {
   },
 };
 
+const MAX_PRACTICE_HISTORY = 50;
+
 export function readStorage(key, fallbackValue) {
   const fullKey = STORAGE_PREFIX + key;
   try {
@@ -106,6 +108,76 @@ export function saveGameHighScore(mode, score) {
     return true;
   }
   return false;
+}
+
+export function loadReferenceViewMode() {
+  const mode = readStorage('reference_view', 'symmetry');
+  return mode === 'alpha' ? 'alpha' : 'symmetry';
+}
+
+export function saveReferenceViewMode(mode) {
+  const clean = mode === 'alpha' ? 'alpha' : 'symmetry';
+  writeStorage('reference_view', clean);
+  return clean;
+}
+
+/**
+ * Lưu trữ lịch sử các câu/chữ người dùng đã luyện trong mục Dịch & gõ phím.
+ * Mỗi mục gồm: { id, text, morse, count, lastUsedAt }
+ */
+export function loadPracticeHistory() {
+  const saved = readStorage('practice_history', []);
+  if (!Array.isArray(saved)) return [];
+  return saved.filter(
+    (item) => item && typeof item.text === 'string' && typeof item.morse === 'string'
+  );
+}
+
+export function savePracticePhrase(text, morse, incrementPlayCount = false) {
+  const cleanText = String(text || '').trim();
+  const cleanMorse = String(morse || '').trim();
+  if (!cleanText || !cleanMorse) return loadPracticeHistory();
+
+  const history = loadPracticeHistory();
+  const key = cleanText.toLowerCase();
+  const now = Date.now();
+  const existingIdx = history.findIndex((item) => item.text.toLowerCase() === key);
+
+  if (existingIdx !== -1) {
+    const existing = history[existingIdx];
+    const updated = {
+      ...existing,
+      text: cleanText,
+      morse: cleanMorse,
+      count: Math.max(0, Number(existing.count) || 0) + (incrementPlayCount ? 1 : 0),
+      lastUsedAt: now,
+    };
+    history.splice(existingIdx, 1);
+    history.unshift(updated);
+  } else {
+    history.unshift({
+      id: `p_${now}_${Math.random().toString(36).slice(2, 7)}`,
+      text: cleanText,
+      morse: cleanMorse,
+      count: incrementPlayCount ? 1 : 0,
+      lastUsedAt: now,
+    });
+  }
+
+  const trimmed = history.slice(0, MAX_PRACTICE_HISTORY);
+  writeStorage('practice_history', trimmed);
+  return trimmed;
+}
+
+export function deletePracticePhrase(id) {
+  const history = loadPracticeHistory().filter((item) => item.id !== id);
+  writeStorage('practice_history', history);
+  return history;
+}
+
+export function clearPracticeHistory() {
+  writeStorage('practice_history', []);
+  return [];
 }
 
 function clampNumber(value, min, max, fallback) {

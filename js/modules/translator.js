@@ -4,6 +4,12 @@
 
 import { decodeMorseToText, encodeTextToMorse, getUnitMs } from '../core/morse.js';
 import { registerModule } from '../core/registry.js';
+import {
+  clearPracticeHistory,
+  deletePracticePhrase,
+  loadPracticeHistory,
+  savePracticePhrase,
+} from '../core/storage.js';
 
 registerModule({
   id: 'dich-va-go',
@@ -35,6 +41,7 @@ registerModule({
 
           <div class="action-row">
             <button type="button" id="play-encoded-btn" class="btn btn-amber" disabled>Phát âm thanh</button>
+            <button type="button" id="save-phrase-btn" class="btn btn-primary" disabled>Lưu câu này</button>
             <button type="button" id="send-to-decoder-btn" class="btn" disabled>Đưa sang ô giải mã</button>
             <button type="button" id="clear-text-btn" class="btn">Xóa chữ</button>
           </div>
@@ -86,12 +93,25 @@ registerModule({
           <button type="button" id="keyer-clear-btn" class="btn">Xóa toàn bộ ô Morse</button>
         </div>
       </section>
+
+      <section class="card" aria-labelledby="history-heading">
+        <div class="history-header">
+          <div>
+            <h3 id="history-heading" class="card-title" style="margin-bottom: 2px;">Câu luyện đã lưu &amp; lịch sử</h3>
+            <p id="history-summary" class="helper-note" style="margin-top: 0;">Các câu bạn bấm "Phát âm thanh" hoặc "Lưu câu này" sẽ xuất hiện tại đây để dùng lại nhanh.</p>
+          </div>
+          <button type="button" id="clear-history-btn" class="btn btn-danger-outline" hidden>Xóa toàn bộ lịch sử</button>
+        </div>
+
+        <div id="practice-history-list" class="history-list"></div>
+      </section>
     `;
 
     const textInput = container.querySelector('#text-to-morse-input');
     const skippedNote = container.querySelector('#t2m-skipped-note');
     const morseOutput = container.querySelector('#text-to-morse-output');
     const playEncodedBtn = container.querySelector('#play-encoded-btn');
+    const savePhraseBtn = container.querySelector('#save-phrase-btn');
     const sendToDecoderBtn = container.querySelector('#send-to-decoder-btn');
     const clearTextBtn = container.querySelector('#clear-text-btn');
 
@@ -106,8 +126,15 @@ registerModule({
     const keyerBackspaceBtn = container.querySelector('#keyer-backspace-btn');
     const keyerClearBtn = container.querySelector('#keyer-clear-btn');
 
+    const historySummary = container.querySelector('#history-summary');
+    const clearHistoryBtn = container.querySelector('#clear-history-btn');
+    const historyListEl = container.querySelector('#practice-history-list');
+
     let currentEncodedMorse = '';
-    let playingSource = null; // 'encoded' | 'decoded' | null
+    let playingSource = null; // 'encoded' | 'decoded' | 'history' | null
+    let saveFlashTimer = null;
+    let confirmClearTimer = null;
+    let awaitingClearConfirm = false;
 
     // --- Chữ sang Morse ---
     function updateTextToMorse() {
@@ -117,10 +144,12 @@ registerModule({
       if (morse) {
         morseOutput.textContent = morse;
         playEncodedBtn.disabled = false;
+        savePhraseBtn.disabled = false;
         sendToDecoderBtn.disabled = false;
       } else {
         morseOutput.innerHTML = '<span class="output-placeholder">Mã Morse sẽ hiện ngay tại đây...</span>';
         playEncodedBtn.disabled = true;
+        savePhraseBtn.disabled = true;
         sendToDecoderBtn.disabled = true;
       }
 
@@ -166,12 +195,29 @@ registerModule({
         return;
       }
       if (!currentEncodedMorse) return;
+      // Tự ghi nhận vào lịch sử luyện tập mỗi khi phát âm thanh một câu/từ
+      savePracticePhrase(textInput.value, currentEncodedMorse, true);
+      renderPracticeHistory();
+
       playingSource = 'encoded';
       playEncodedBtn.textContent = 'Dừng phát';
       playMorseInputBtn.textContent = 'Phát mã này';
       context.audio.playMorseString(currentEncodedMorse, () => {
         resetPlayButtons();
       });
+    });
+
+    savePhraseBtn.addEventListener('click', () => {
+      if (!currentEncodedMorse || !textInput.value.trim()) return;
+      savePracticePhrase(textInput.value, currentEncodedMorse, false);
+      renderPracticeHistory();
+
+      if (saveFlashTimer !== null) clearTimeout(saveFlashTimer);
+      savePhraseBtn.textContent = 'Đã lưu!';
+      saveFlashTimer = window.setTimeout(() => {
+        saveFlashTimer = null;
+        savePhraseBtn.textContent = 'Lưu câu này';
+      }, 1200);
     });
 
     playMorseInputBtn.addEventListener('click', () => {
@@ -387,11 +433,144 @@ registerModule({
       keyerStatus.textContent = 'Đã xóa toàn bộ ô Morse';
     });
 
+    // --- Lịch sử & câu luyện đã lưu ---
+    function formatTimestamp(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm} ${hh}:${mi}`;
+    }
+
+    function resetClearConfirm() {
+      awaitingClearConfirm = false;
+      if (confirmClearTimer !== null) {
+        clearTimeout(confirmClearTimer);
+        confirmClearTimer = null;
+      }
+      clearHistoryBtn.textContent = 'Xóa toàn bộ lịch sử';
+      clearHistoryBtn.classList.remove('is-confirming');
+    }
+
+    function renderPracticeHistory() {
+      const items = loadPracticeHistory();
+      historyListEl.innerHTML = '';
+
+      if (items.length === 0) {
+        clearHistoryBtn.hidden = true;
+        resetClearConfirm();
+        historySummary.textContent =
+          'Chưa có câu nào. Khi bạn bấm "Phát âm thanh" hoặc "Lưu câu này", câu luyện sẽ được lưu tại đây.';
+        return;
+      }
+
+      clearHistoryBtn.hidden = false;
+      historySummary.textContent = `Đã lưu ${items.length} câu luyện. Bấm "Dùng" để điền nhanh hoặc "Phát" để nghe ngay.`;
+
+      for (const item of items) {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const info = document.createElement('div');
+        info.className = 'history-item-info';
+
+        const titleBtn = document.createElement('button');
+        titleBtn.type = 'button';
+        titleBtn.className = 'history-item-text';
+        titleBtn.textContent = item.text;
+        titleBtn.title = 'Bấm để điền câu này vào ô Chữ sang Morse';
+        titleBtn.addEventListener('click', () => {
+          textInput.value = item.text;
+          updateTextToMorse();
+          textInput.focus();
+        });
+
+        const morsePreview = document.createElement('div');
+        morsePreview.className = 'history-item-morse';
+        morsePreview.textContent = item.morse;
+
+        const meta = document.createElement('div');
+        meta.className = 'history-item-meta';
+        const countText = item.count > 0 ? `Đã phát ${item.count} lần` : 'Đã lưu';
+        meta.textContent = `${countText} · ${formatTimestamp(item.lastUsedAt)}`;
+
+        info.appendChild(titleBtn);
+        info.appendChild(morsePreview);
+        info.appendChild(meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'history-item-actions';
+
+        const useBtn = document.createElement('button');
+        useBtn.type = 'button';
+        useBtn.className = 'btn btn-sm';
+        useBtn.textContent = 'Dùng';
+        useBtn.addEventListener('click', () => {
+          textInput.value = item.text;
+          updateTextToMorse();
+          textInput.focus();
+        });
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'btn btn-sm btn-amber';
+        playBtn.textContent = 'Phát';
+        playBtn.addEventListener('click', () => {
+          savePracticePhrase(item.text, item.morse, true);
+          renderPracticeHistory();
+          resetPlayButtons();
+          playingSource = 'history';
+          context.audio.playMorseString(item.morse, () => {
+            if (playingSource === 'history') playingSource = null;
+          });
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-sm btn-danger-outline';
+        delBtn.textContent = 'Xóa';
+        delBtn.setAttribute('aria-label', `Xóa câu "${item.text}" khỏi lịch sử`);
+        delBtn.addEventListener('click', () => {
+          deletePracticePhrase(item.id);
+          renderPracticeHistory();
+        });
+
+        actions.appendChild(useBtn);
+        actions.appendChild(playBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        historyListEl.appendChild(row);
+      }
+    }
+
+    clearHistoryBtn.addEventListener('click', () => {
+      if (!awaitingClearConfirm) {
+        awaitingClearConfirm = true;
+        clearHistoryBtn.textContent = 'Bấm lần nữa để xóa hết';
+        clearHistoryBtn.classList.add('is-confirming');
+        confirmClearTimer = window.setTimeout(() => {
+          resetClearConfirm();
+        }, 4000);
+        return;
+      }
+
+      clearPracticeHistory();
+      resetClearConfirm();
+      renderPracticeHistory();
+    });
+
+    renderPracticeHistory();
+
     return {
       onDeactivate() {
         clearKeyerGapTimers();
         cancelKeyHold();
         resetPlayButtons();
+        resetClearConfirm();
       },
     };
   },

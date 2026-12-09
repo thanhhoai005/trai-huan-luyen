@@ -63,6 +63,62 @@ export const MORSE_GROUPS = [
   },
 ];
 
+/**
+ * Bảng sắp xếp theo nhóm Tích (.) – Te (-) và các cặp đối xứng để dễ học thuộc & thống kê.
+ * Gồm 5 nhóm cặp trái/phải theo chuẩn hướng đạo / trại huấn luyện (có thêm CH = ---- và Â = .-.-).
+ */
+export const MORSE_SYMMETRY_GROUPS = [
+  {
+    id: 'sym-pure',
+    label: 'Nhóm 1: Toàn tích (.) ↔ Toàn te (-)',
+    pairs: [
+      [['E', '.'], ['T', '-']],
+      [['I', '..'], ['M', '--']],
+      [['S', '...'], ['O', '---']],
+      [['H', '....'], ['CH', '----']],
+    ],
+  },
+  {
+    id: 'sym-edge',
+    label: 'Nhóm 2: Tích trước te sau ↔ Te trước tích sau',
+    pairs: [
+      [['A', '.-'], ['N', '-.']],
+      [['U', '..-'], ['D', '-..']],
+      [['V', '...-'], ['B', '-...']],
+    ],
+  },
+  {
+    id: 'sym-mirror-1',
+    label: 'Nhóm 3: Cặp đối xứng (R–K, W–G, L–Y, P–X)',
+    pairs: [
+      [['R', '.-.'], ['K', '-.-']],
+      [['W', '.--'], ['G', '--.']],
+      [['L', '.-..'], ['Y', '-.--']],
+      [['P', '.--.'], ['X', '-..-']],
+    ],
+  },
+  {
+    id: 'sym-mirror-2',
+    label: 'Nhóm 4: Cặp đối xứng (F–Q, Â–C, J–Z)',
+    pairs: [
+      [['F', '..-.'], ['Q', '--.-']],
+      [['Â', '.-.-'], ['C', '-.-.']],
+      [['J', '.---'], ['Z', '--..']],
+    ],
+  },
+  {
+    id: 'sym-digits',
+    label: 'Nhóm 5: Chữ số đối xứng (1–5 ↔ 6–0)',
+    pairs: [
+      [['1', '.----'], ['6', '-....']],
+      [['2', '..---'], ['7', '--...']],
+      [['3', '...--'], ['8', '---..']],
+      [['4', '....-'], ['9', '----.']],
+      [['5', '.....'], ['0', '-----']],
+    ],
+  },
+];
+
 // Ánh xạ hai chiều ký tự <-> mã Morse
 export const CHAR_TO_MORSE = {};
 export const MORSE_TO_CHAR = {};
